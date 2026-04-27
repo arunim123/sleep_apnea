@@ -22,9 +22,20 @@
                 </div>
                 Breatheasy
             </div>
-            <div class="system-badge" id="connection-badge">
-                <div class="status-indicator"></div>
-                <span id="connection-text">Connecting...</span>
+            <div class="header-controls">
+                <button id="audio-toggle" class="audio-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" class="audio-wave"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" class="audio-wave"></path>
+                        <line x1="23" y1="1" x2="1" y2="23" class="audio-muted-line" style="display: block;"></line>
+                    </svg>
+                    <span>Alarm Off</span>
+                </button>
+                <div class="system-badge" id="connection-badge">
+                    <div class="status-indicator"></div>
+                    <span id="connection-text">Connecting...</span>
+                </div>
             </div>
         </header>
 
@@ -115,8 +126,26 @@
                 </div>
             </div>
         </main>
+
+        <!-- Real-time Graph Row -->
+        <div class="graph-row">
+            <div class="card graph-card">
+                <div class="graph-header">
+                    <span class="card-label">Breathing Waveform & AI Analysis</span>
+                    <div class="ai-confidence" id="ai-confidence">
+                        AI Status: <span class="confidence-val">Calibrating...</span>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="breathChart"></canvas>
+                </div>
+            </div>
+        </div>
     </div>
 
+    <!-- Chart.js for Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
     <!-- We load our external Javascript file here -->
     <script src="app.js"></script>
 </body>

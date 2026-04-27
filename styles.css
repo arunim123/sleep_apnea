@@ -28,8 +28,9 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  align-items: flex-start; /* changed from center to prevent top cut-off */
+  padding: 40px 0; /* adds breathing room at top and bottom when scrolling */
+  overflow-x: hidden; /* allow vertical scroll, prevent horizontal */
   position: relative;
 }
 
@@ -289,4 +290,82 @@ body {
   .orb-container {
     width: 140px; height: 140px;
   }
+}
+
+/* Header Controls & Custom Audio Button */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.audio-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.audio-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.audio-btn.alarm-on {
+  border-color: var(--status-normal);
+  color: var(--status-normal);
+  box-shadow: 0 0 12px var(--status-normal-glow);
+}
+
+.audio-btn.alarm-on .audio-muted-line {
+  display: none !important;
+}
+
+/* Graph Section */
+.graph-row {
+  margin-top: -10px; /* pull up slightly closer to grid */
+}
+
+.graph-card {
+  padding: 24px;
+}
+
+.graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ai-confidence {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.05);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.05);
+  font-weight: 600;
+}
+
+.ai-confidence .confidence-val {
+  color: var(--accent-cyan);
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-confidence.warning .confidence-val {
+  color: var(--status-apnea);
+}
+
+.canvas-container {
+  position: relative;
+  height: 220px;
+  width: 100%;
 }

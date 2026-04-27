@@ -4,9 +4,12 @@ Breatheasy is a sleek, premium health-telemetry dashboard designed to monitor br
 
 ## Features
 - **Real-Time Breath Tracking**: Tracks breathing cycles via hardware-level sensors.
-- **Sleep Apnea Detection**: Immediately flags severe pauses in breathing, shifting the UI into a critical alert mode with dynamic glowing animations.
+- **Real-Time Breathing Chart**: Visualizes analog breathing signals over a smooth, continuous waveform chart (using Chart.js).
+- **Embedded AI Engine**: Features a powerful rolling-window statistical anomaly detector that calculates signal variance and pattern match probabilities in real time.
+- **Audio Buzzer Alarm**: Built-in Web Audio API synthesizer for an audible, medical-style double-beep alert when apnea sequences occur.
+- **Sleep Apnea Detection**: Immediately flags severe pauses in breathing via hardware APIs or the AI Engine, shifting the UI into a critical alert mode.
 - **Premium Glassmorphic UI**: A dark-mode, high-tech, visually stunning dashboard built to modern design standards.
-- **Demo Fallback Mode**: Instantly visualizes the UI without needing the Raspberry Pi connected by locally simulating data telemetry.
+- **Demo Fallback Mode**: Instantly visualizes the UI without needing the Raspberry Pi connected by simulating rolling waveform telemetry and synthetic apnea events.
 - **Timezone Agnostic**: Intelligently parses epoch timestamps originating from the Pico hardware directly into the browser's local timezone.
 
 ## Hardware Architecture
@@ -16,8 +19,9 @@ Breatheasy is a sleek, premium health-telemetry dashboard designed to monitor br
 
 ## Software Stack
 - Pure HTML5, CSS3, Vanilla ES6 JavaScript
-- **Zero dependencies framework**
+- **Chart.js**: Utilized for rendering the high-framerate waveform.
 - Responsive CSS Grid + Flexbox Layouts
+- **Web Audio API**: Real-time auditory synthesis.
 
 ## Setup & Usage
 
